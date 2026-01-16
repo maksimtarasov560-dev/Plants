@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Роль света в жизни растений — разноуровневые задания</title>
+  <style>
+    :root{
+      --bg1:#eaf8ee;
+      --bg2:#dff3e7;
+      --card:#ffffff;
+      --ink:#11351f;
+      --muted:#2a6a3e;
+      --accent:#2e9f54;
+      --accent2:#1e7a3e;
+      --line:rgba(17,53,31,.15);
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 700px at 20% 10%, var(--bg1), transparent 60%),
+                  radial-gradient(1200px 700px at 80% 10%, var(--bg2), transparent 60%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .app{
+      width:min(980px, 100%);
+    }
+    .top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .pill{
+      background:rgba(46,159,84,.12);
+      border:1px solid rgba(46,159,84,.25);
+      color:var(--accent2);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:700;
+      letter-spacing:.2px;
+      font-size:14px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .score{
+      font-variant-numeric: tabular-nums;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .title{
+      font-size:18px;
+      font-weight:900;
+      margin:0 0 6px 0;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .page{display:none}
+    .page.active{display:block}
+
+    .q{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+    .q:first-of-type{border-top:none; padding-top:0}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .label{font-weight:800}
+    select, input[type="text"], textarea{
+      border:1px solid rgba(17,53,31,.25);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:15px;
+      outline:none;
+      min-width:220px;
+      background:#fbfffc;
+    }
+    textarea{min-width: min(740px, 100%); min-height:92px; resize:vertical}
+
+    .btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    button{
+      border:0;
+      border-radius:14px;
+      padding:11px 14px;
+      font-weight:900;
+      cursor:pointer;
+      font-size:14px;
+      background:rgba(46,159,84,.12);
+      color:var(--accent2);
+      border:1px solid rgba(46,159,84,.25);
+      transition: transform .08s ease;
+    }
+    button:active{transform: scale(.98)}
+    .primary{
+      background: linear-gradient(180deg, #34b95f, #1f8743);
+      color:#fff;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .ghost{background:transparent}
+
+    .hint{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:650;
+    }
+
+    .toast-wrap{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      width:min(380px, calc(100vw - 32px));
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:50;
+      pointer-events:none;
+    }
+    .toast{
+      background:#0f2c1b;
+      color:#eafff0;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:16px;
+      padding:12px 14px;
+      box-shadow:0 10px 22px rgba(0,0,0,.22);
+      font-weight:800;
+      font-size:14px;
+      opacity:0;
+      transform: translateY(8px);
+      animation: pop .22s ease forwards;
+    }
+    @keyframes pop{to{opacity:1; transform: translateY(0)}}
+
+    .footer-mark{
+      position:fixed;
+      right:12px;
+      bottom:10px;
+      font-size:12px;
+      font-weight:900;
+      color:rgba(17,53,31,.35);
+      user-select:none;
+    }
+
+    .ok{color:#0f6a34; font-weight:900}
+    .bad{color:#a33535; font-weight:900}
+
+    .mini{
+      font-size:13px;
+      color:var(--muted);
+      font-weight:650;
+    }
+
+    @media print{
+      body{background:#fff; padding:0}
+      .toast-wrap, .top{display:none!important}
+      .card{box-shadow:none}
+      .footer-mark{position:fixed}
+      .page{display:block!important; break-after:page}
+      button{display:none!important}
+      .hint{display:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="pill">🌿 Роль света в жизни растений</div>
+      <div class="pill score">Баллы: <span id="score">0</span>/10</div>
+    </div>
+
+    <div class="card">
+      <!-- PAGE 1 -->
+      <section class="page active" id="p1">
+        <h2 class="title">Уровень 1</h2>
+        <p class="subtitle">Выбери тип реакции (3 балла)</p>
+
+        <div class="q">
+          <div class="label">1)</div>
+          <div class="row">
+            <div class="mini">Растение поворачивает стебель в сторону окна.</div>
+            <select id="u1q1">
+              <option value="">Выбери…</option>
+              <option value="taxis">Таксис</option>
+              <option value="tropism">Тропизм</option>
+              <option value="nastia">Настия</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="label">2)</div>
+          <div class="row">
+            <div class="mini">Листья растения закрываются вечером, даже если его не трогают.</div>
+            <select id="u1q2">
+              <option value="">Выбери…</option>
+              <option value="taxis">Таксис</option>
+              <option value="tropism">Тропизм</option>
+              <option value="nastia">Настия</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="label">3)</div>
+          <div class="row">
+            <div class="mini">Одноклеточный организм плывёт к источнику света.</div>
+            <select id="u1q3">
+              <option value="">Выбери…</option>
+              <option value="taxis">Таксис</option>
+              <option value="tropism">Тропизм</option>
+              <option value="nastia">Настия</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="primary" onclick="checkP1()">Проверить</button>
+          <button class="ghost" onclick="next(2)">Дальше →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page" id="p2">
+        <h2 class="title">Уровень 2</h2>
+        <p class="subtitle">Определи тип растения по длине дня (4 балла)</p>
+
+        <div class="q">
+          <div class="row"><div class="label">Соя</div>
+            <select id="u2a">
+              <option value="">Выбери…</option>
+              <option value="long">Длинного дня</option>
+              <option value="short">Короткого дня</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="row"><div class="label">Пшеница</div>
+            <select id="u2b">
+              <option value="">Выбери…</option>
+              <option value="long">Длинного дня</option>
+              <option value="short">Короткого дня</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="row"><div class="label">Хлопчатник</div>
+            <select id="u2c">
+              <option value="">Выбери…</option>
+              <option value="long">Длинного дня</option>
+              <option value="short">Короткого дня</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="row"><div class="label">Хризантема</div>
+            <select id="u2d">
+              <option value="">Выбери…</option>
+              <option value="long">Длинного дня</option>
+              <option value="short">Короткого дня</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="primary" onclick="checkP2()">Проверить</button>
+          <button class="ghost" onclick="prev(1)">← Назад</button>
+          <button class="ghost" onclick="next(3)">Дальше →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page" id="p3">
+        <h2 class="title">Уровень 3</h2>
+        <p class="subtitle">Короткий ответ (2 балла)</p>
+
+        <div class="q">
+          <div class="mini">Почему в теплицах можно «обмануть природу» и заставить растения цвести не в сезон?</div>
+          <textarea id="u3" placeholder="Напиши 1–2 предложения…"></textarea>
+          <div class="hint">Подсказка: длина дня / освещение / фотопериодизм.</div>
+        </div>
+
+        <div class="btns">
+          <button class="primary" onclick="checkP3()">Проверить</button>
+          <button class="ghost" onclick="prev(2)">← Назад</button>
+          <button class="ghost" onclick="next(4)">Дальше →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 4 (Reflection) -->
+      <section class="page" id="p4">
+        <h2 class="title">Уровень 4</h2>
+        <p class="subtitle">Прогноз (1 балл) + рефлексия</p>
+
+        <div class="q">
+          <div class="mini">Если растение <b>длинного дня</b> выращивать при коротком дне — что произойдёт? (1–2 предложения)</div>
+          <textarea id="u4" placeholder="Твой прогноз…"></textarea>
+        </div>
+
+        <div class="q">
+          <div class="mini"><b>Рефлексия:</b> что сегодня стало понятнее всего?</div>
+          <select id="ref">
+            <option value="">Выбери…</option>
+            <option value="1">Свет как энергия (фотосинтез)</option>
+            <option value="2">Типы движений: таксис / настия / тропизм</option>
+            <option value="3">Фотопериодизм: длинный/короткий день</option>
+            <option value="4">Как свет помогает управлять урожаем</option>
+          </select>
+        </div>
+
+        <div class="btns">
+          <button class="primary" onclick="checkP4()">Проверить</button>
+          <button class="ghost" onclick="prev(3)">← Назад</button>
+          <button class="ghost" onclick="showResult()">Итог</button>
+        </div>
+
+        <div class="q" id="resultBox" style="display:none">
+          <div class="label">Итог:</div>
+          <div class="row" style="align-items:flex-end">
+            <div style="font-weight:1000; font-size:22px">🎯 <span id="finalScore">0</span>/10</div>
+            <div class="mini" id="finalText" style="margin-left:8px"></div>
+          </div>
+          <div class="hint" id="refText"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts"></div>
+  <div class="footer-mark">Склад биолога</div>
+
+  <script>
+    const motivation = [
+      '1 балл: Отличный старт! 🌱',
+      '2 балл: Уверенно идёшь дальше! 💪',
+      '3 балл: Уже видно мышление биолога! 🔬',
+      '4 балл: Класс! Ты ловишь закономерности! 🧠',
+      '5 балл: Половина пути — супер! ⭐',
+      '6 балл: Ты на правильной волне! 🌿',
+      '7 балл: Почти максимум — мощно! 🚀',
+      '8 балл: Это уровень “эксперт”! 👑',
+      '9 балл: Великолепно! Остался один шаг! 🏆',
+      '10 балл: Максимум! Ты чемпион по свету! ☀️'
+    ];
+
+    let score = 0;
+    const awarded = new Set(); // track awarded point numbers 1..10
+
+    function toast(msg){
+      const wrap = document.getElementById('toasts');
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      wrap.appendChild(t);
+      setTimeout(()=>{ t.style.opacity = '0'; t.style.transform='translateY(8px)'; }, 2200);
+      setTimeout(()=>{ t.remove(); }, 2600);
+    }
+
+    function updateScore(){
+      document.getElementById('score').textContent = score;
+    }
+
+    function award(n){
+      for(let i=0;i<n;i++){
+        if(score>=10) return;
+        score += 1;
+        const pointNumber = score; // after increment
+        if(!awarded.has(pointNumber)){
+          awarded.add(pointNumber);
+          toast(motivation[pointNumber-1]);
+        }
+      }
+      updateScore();
+    }
+
+    function gotoPage(n){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('p'+n).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function next(n){gotoPage(n)}
+    function prev(n){gotoPage(n)}
+
+    // --- Checks ---
+    let p1done=false, p2done=false, p3done=false, p4done=false;
+
+    function checkP1(){
+      if(p1done) { toast('Уровень 1 уже проверен ✅'); return; }
+      const a1 = document.getElementById('u1q1').value;
+      const a2 = document.getElementById('u1q2').value;
+      const a3 = document.getElementById('u1q3').value;
+      let got=0;
+      if(a1==='tropism') got++;
+      if(a2==='nastia') got++;
+      if(a3==='taxis') got++;
+      award(got);
+      p1done=true;
+      toast('Уровень 1: +' + got + ' ✅');
+    }
+
+    function checkP2(){
+      if(p2done) { toast('Уровень 2 уже проверен ✅'); return; }
+      const a = document.getElementById('u2a').value; // soy
+      const b = document.getElementById('u2b').value; // wheat
+      const c = document.getElementById('u2c').value; // cotton
+      const d = document.getElementById('u2d').value; // chrys
+      let got=0;
+      if(a==='short') got++;
+      if(b==='long') got++;
+      if(c==='short') got++;
+      if(d==='short') got++;
+      award(got);
+      p2done=true;
+      toast('Уровень 2: +' + got + ' ✅');
+    }
+
+    function checkP3(){
+      if(p3done) { toast('Уровень 3 уже проверен ✅'); return; }
+      const t = (document.getElementById('u3').value || '').toLowerCase();
+      const k1 = ['длина дня','длительность дня','освещ','свет'];
+      const k2 = ['фотопериод','фотопериодизм'];
+      let got=0;
+      if(k1.some(k=>t.includes(k))) got++;
+      if(k2.some(k=>t.includes(k))) got++;
+      award(got);
+      p3done=true;
+      toast('Уровень 3: +' + got + ' ✅');
+    }
+
+    function checkP4(){
+      if(p4done) { toast('Уровень 4 уже проверен ✅'); return; }
+      const t = (document.getElementById('u4').value || '').toLowerCase();
+      // award 1 point if mentions delay/no flowering or not bloom, or "не зацвет"
+      const ok = ['не зацвет','не будет цвест','задерж','замедл','не перейдет','не наступит цвет','не сформ'].some(k=>t.includes(k));
+      const got = ok ? 1 : 0;
+      award(got);
+      p4done=true;
+      toast('Уровень 4: +' + got + ' ✅');
+    }
+
+    function showResult(){
+      const box = document.getElementById('resultBox');
+      box.style.display = 'block';
+      document.getElementById('finalScore').textContent = score;
+      const txt = document.getElementById('finalText');
+      let msg = '';
+      if(score<=3) msg = 'Начало положено — продолжай тренироваться!';
+      else if(score<=6) msg = 'Хорошо! Ещё чуть-чуть точности — и будет максимум.';
+      else if(score<=9) msg = 'Очень круто! Ты почти у цели.';
+      else msg = 'Идеально! Ты отлично разобрался(лась) в роли света.';
+      txt.textContent = msg;
+
+      const r = document.getElementById('ref').value;
+      const rText = document.getElementById('refText');
+      const map = {
+        '1':'Рефлексия: Я понял(а), что свет — источник энергии для фотосинтеза.',
+        '2':'Рефлексия: Я различаю таксис, настии и тропизмы.',
+        '3':'Рефлексия: Я понял(а), как фотопериодизм влияет на цветение.',
+        '4':'Рефлексия: Я понял(а), как освещением управляют ростом и урожаем.'
+      };
+      rText.textContent = map[r] || 'Рефлексия: (выбери вариант выше)';
+      window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
